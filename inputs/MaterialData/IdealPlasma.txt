@@ -1,0 +1,9 @@
+#Ideal gas air
+
+EOS 			= "IdealGas";
+pref			= 0.0;
+eref			= 0.0;
+GruneisenGamma  = 0.666666666667;
+adiabaticIndex  = 1.666666666667;
+Cv		        = 1.0;
+minumumDensity  = 1E-10;

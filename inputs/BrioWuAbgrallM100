@@ -1,0 +1,241 @@
+# ------------------  INPUTS TO MAIN PROGRAM  -------------------
+
+# PROBLEM SIZE & GEOMETRY
+geometry.is_periodic =  0  0  0
+geometry.coord_sys   =  0       # 0 => cart
+geometry.prob_lo     =   -0.0  -0.005  0.0
+geometry.prob_hi     =   1.0   0.005  1.0
+amr.n_cell           =  1600    4  1
+
+hypre.hypre_solver = "BiCGSTAB"
+hypre.hypre_preconditioner = "BoomerAMG"
+hypre.adjust_singular_matrix = "true"
+hypre.write_matrix_files = "false"
+
+# TIME STEP CONTROL
+adv.max_step        = 100000000    # maximum number of steps
+adv.stop_time       = 0.1         # simulation end time
+adv.cfl             = 0.8         # cfl number for hyperbolic system
+adv.do_reflux       = 0           # whether to reflux or not
+
+
+# VERBOSITY
+amr.v_advance      = 0       # verbosity in Adv
+amr.v              = 0       # verbosity in Amr
+#amr.grid_log      = grdlog  # name of grid logging file
+
+
+
+# REFINEMENT / REGRIDDING
+
+adv.level_Coeff     = 0.5 0.5 0.5
+
+amr.max_level       = 0    # maximum level number allowed
+amr.ref_ratio       = 2    # refinement ratio
+amr.regrid_int      = 2    # how oftendiv_HdFmag to regrid
+amr.blocking_factor = 8    # block factor in grid generation
+amr.max_grid_size   = 64   # maximum grid factor
+amr.n_error_buf     = 1    # number of buffer cells in error est
+amr.grid_eff        = 0.99 # what constitutes an efficient grid
+
+
+
+# CHECKPOINT FILES
+
+amr.checkpoint_files_output = 0     # 0 will disable checkpoint files
+amr.check_file         = check/twoFluid13MPlasma/BrioWuAbgrallM100/BrioWuAbgrallM100/chk       # root name of checkpoint file
+#amr.check_int               = 1    # number of timesteps between checkpoints
+amr.check_per               = 0.01
+#amr.restart         = check/twoFluid13MPlasma/BrioWuAbgrall/BrioWuAbgrall/chk00000       # root name of plot file
+
+
+
+# PLOTFILES
+
+amr.plot_files_output = 1      # 0 will disable plot files
+amr.plot_file         = simulationOutput/twoFluid13MPlasma/BrioWuAbgrallM100/BrioWuAbgrallM100RI1Ncell1600GradReg/plt       # root name of plot file
+#amr.plot_int          = 1    # number of timesteps between plot files
+amr.plot_per          = 0.0
+amr.derive_plot_vars  = ALL
+
+
+
+# TRACER PARTICLES
+adv.do_tracers = 0
+
+
+
+
+# GENERAL SIMULATION PARAMETERS
+sim.massRatio	     = 100.0
+sim.speedLight	     = 200.0
+sim.chargeToMassRatio= 1.0
+sim.larmorRadius     = 1.0
+sim.debyeLength	     = 0.01
+sim.divCleanMag	     = 1.0
+sim.divCleanElec     = 1.0
+
+sim.reconstructOnPrimitive = 0
+
+# BOUNDARY SETTINGS
+
+bnd.lowBoundary             = 0 0 0
+bnd.highBoundary            = 0 0 0
+
+sim.interface               = 0.5
+init.initialCondition = "RP"
+init.interfaceLocation = 0.0  0.0
+init.interfaceAngle = 0.0
+init.interfaceNormal = "x"
+
+# "SWITCHES"
+sim.divClean = "none"             # "none" , "hyperbolic" , "mixed" , "CT" - ConstrainedTransport
+swi.noSourceTerm = 0
+
+# "SWITCHES"
+swi.RK                          = 2
+swi.RESISTIVE                   = 0
+mat.numericalFlux = "FORCEalpha"
+swi.useRKIMEX                   = 0
+swi.solvePMagPsys               = 0
+swi.useSymbolic               = 0
+swi.useEigen                    = 0
+swi.solveViscousTermsExplicitly = 0
+swi.solveViscousTermsImplicitly = 1
+swi.applyCustomBC               = 0
+swi.timeStepType                = "velocity"
+swi.initialBufferTimeSteps      = 10
+sim.linearSolveBC               = normalBC normalBC normalBC      # BC on mlabec for Psys,Bsys,velsys respectively
+sim.FIXEDTIMESTEP = 0.1
+sim.solveResistiveTerms          = 0
+swi.useHeatFlux                	 = 0
+sim.solveVelSystem               = 0
+swi.solveMaxwellImplicit         = 0
+swi.closure			 = "GradReg"
+swi.useSourceSubCycling 	 = 1
+sim.Kn                           = 0.1
+
+# MATERIALS
+mat.totalNumberOfMaterials          = 1        # n_sharp + ( n_diff > 0 ? 1 : 0 )
+
+mat.numberOfSharpMaterials 	        = 1
+mat.sharpMaterialSettingsFiles      = "settings/MaterialData/IdealPlasma.txt"
+mat.sharpfluxMethod                 = HLLCUnsplit
+mat.sharpfluxMethodReconstruction   = PiecewiseLinear			# "PiecewiseConstant", "PiecewiseLinear", "WENO" etc..
+mat.sharpProblem                    = "TwoFluid13MPlasma"
+mat.GFM                             = ""
+
+mat.numberOfDiffuseMaterials 	    = 0
+mat.diffuseMaterialSettingsFiles    = settings/MaterialData/gamma2.txt
+mat.diffuseMaterialPhases           = fluid
+mat.diffusePlasticity               = none
+mat.diffusefluxMethod               = IMEX3BSplit
+mat.diffusefluxMethodReconstruction = PiecewiseConstant			# "PiecewiseConstant", "PiecewiseLinear", "WENO" etc..
+mat.diffuseProblem                  = MHD3BSplit
+mat.diffuseDamageable               = 0
+mat.diffuseDamageModel              = ""
+mat.diffuseReactionRate				= ""
+mat.diffuseViscousModel				= ""
+
+WENO.degreePolyn = 1
+WENO.weightExponent = 2
+WENO.weightEpsilon = 1E-6
+WENO.useCharacteristics = 0
+WENO.useMUSCLinstead = 0
+
+
+THINC.beta		= 1.2
+THINC.useNormalVector   = 0
+THINC.fillNeighbours    = 0
+
+
+mat.diffuseGFMProbeLength	    	= 1.0
+mat.diffuseGFMVoidThreshold	    	= 0.9
+mat.diffuseGFMRiemannProblem        = 0
+mat.diffuseGFMDummyState            = 0
+mat.diffuseGFMDummyStatePressure    = 0.0
+mat.diffuseGFMDummyStateDensity     = 0.0
+mat.diffuseGFMVoidTimestepThreshold = 0.5
+
+friction.model = ModifiedCoulomb
+friction.mu_0  = 0.3
+friction.mu_inf= 0.1
+friction.gamma = 0.009
+
+
+diffuseRigid.dynamic                = 0
+diffuseRigid.spatiallyVarying       = 0
+diffuseRigid.velocity               = 0 0 0
+diffuseRigid.name                   = ""
+diffuseRigid.ELVIRA                 = 0
+
+
+
+# REACTION RATE LAW
+
+react.variable					= ""
+
+
+
+
+# LAGRANGIAN FIELD SETUPlse if(nStep < 25)
+LagrangianField.initialFieldType   = "SimpleGaussian"
+
+LagrangianField.standardDeviation   = 0.001
+LagrangianField.mean                = 0.95
+LagrangianField.shortestWaveLength  = 2E-4  #number of waves sampled = domain size / shortest wavelength
+LagrangianField.fractalDimension    = 0.5
+LagrangianField.defectValue         = 0.5
+LagrangianField.defectProbability   = 0.01
+
+
+# TAGGING TOLERANCES
+
+tagging.pressureTolerance        = 1E-20
+tagging.densityTolerance         = 1E-20
+tagging.volumeFractionTolerance  = 1E-20
+tagging.defaultTolerance         = 1E-20
+
+
+
+
+# STATES
+
+state.initialStates     = 2
+
+state.validMaterialType = "SHARP"
+
+
+#state 1
+state.validMaterial     = 0
+state.u                 = 0.0
+state.v					= 0.0
+state.w					= 0.0
+state.Bx        = 0.75
+state.Bz        =0.0
+state.By        = 1.0
+state.p					= 1.0
+state.rho    			= 1.0
+state.F                 = 1.0 0.0 0.0   0.0 1.0 0.0  0.0 0.0 1.0
+state.machShock			= 0.0
+state.rotateState		= 0
+state.rotatedNormal     = 1 0 0
+
+#state 1
+state.validMaterial     = 0
+state.u                 = 0.0
+state.v					= 0.0
+state.w					= 0.0
+state.Bx        = 0.75
+state.Bz        = -0.0
+state.By        = -1.0
+state.p					= 0.1
+state.rho    			= 0.125
+state.F                 = 1.0 0.0 0.0   0.0 1.0 0.0  0.0 0.0 1.0
+state.machShock			= 0.0
+state.rotateState		= 0
+state.rotatedNormal     = 1 0 0
+
+
+
+EB.EBGEOM = "None"

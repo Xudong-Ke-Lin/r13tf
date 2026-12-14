@@ -1,0 +1,188 @@
+
+# ------------------  INPUTS TO MAIN PROGRAM  -------------------
+
+# PROBLEM SIZE & GEOMETRY
+geometry.is_periodic =  1  1  1
+geometry.coord_sys   =  0       # 0 => cart
+geometry.prob_lo     =  -0.0  -0.0  0.0
+geometry.prob_hi     =   20.94395102   1.0  1.0
+amr.n_cell           =  256    256  1600
+
+
+# BOUNDARY SETTINGS
+bnd.lowBoundary             = 0 0 0
+bnd.highBoundary            = 0 0 0
+init.initialCondition = "LandauDamping"
+
+
+# TIME STEP CONTROL
+adv.max_step        = 100000    # maximum number of steps
+adv.stop_time       = 80.0         # simulation end time
+adv.cfl             = 0.4         # cfl number for hyperbolic system
+adv.do_reflux       = 0           # whether to reflux or not
+
+
+# PLOTFILES
+
+amr.plot_files_output = 1                          # 0 will disable plot files
+amr.plot_file         = simulationOutput/electron13MePoisson/LandauDampingk3/LandauDampingk3GradReg/plt       # root name of plot file
+#amr.plot_int          = 10    # number of timesteps between plot files
+amr.plot_per          = 0.5
+amr.derive_plot_vars  = ALL
+
+
+# GENERAL SIMULATION PARAMETERS
+
+sim.interface               = 0.5
+sim.divClean = "projectionPoisson"             # "none" , "hyperbolic" , "mixed" , "CT" - ConstrainedTransport
+mat.numericalFlux = "FORCEalpha"
+swi.solvePMagPsys               = 0
+swi.useSymbolic               = 1
+swi.timeStepType                = "velocity"
+sim.eta                         = 0.0
+sim.mu                  = 0.00
+sim.prandtlNumber       = 1.0
+sim.heatCapacity        = 1.0
+sim.linearSolveBC               = normalBC normalBC normalBC      # BC on mlabec for Psys,Bsys,velsys respectively
+sim.solveVelSystem               = 0
+swi.solveMaxwellImplicit         = 1
+sim.solveResistiveTerms          = 0
+swi.useSourceSubCycling          = 1
+swi.useHeatFlux                  = 0
+swi.closure                      = "GradReg"
+
+sim.massRatio	     = 1.0
+sim.speedLight	     = 1.0
+sim.chargeToMassRatio= 1.0
+sim.larmorRadius     = 1.0
+sim.debyeLength	     = 1.0
+sim.divCleanMag	     = 1.0
+sim.divCleanElec     = 0.1
+sim.alpha	     = 0.01
+sim.k		     = 0.3
+sim.Kn		     = 1.0
+
+sim.useUnsplitDt = 1
+
+# "SWITCHES"
+swi.RK                          = 3
+swi.useRKIMEX                   = 0
+swi.solveViscousTermsExplicitly = 0
+swi.noSourceTerm = 0
+
+# MATERIALS
+mat.totalNumberOfMaterials          = 1        # n_sharp + ( n_diff > 0 ? 1 : 0 )
+
+mat.numberOfSharpMaterials 	        = 0
+mat.sharpMaterialSettingsFiles      = "settings/MaterialData/IdealPlasma.txt"
+mat.sharpfluxMethod                 = "WENOHLLCIMEX"
+mat.sharpfluxMethodReconstruction   = "RiccardoWENO"			# "PiecewiseConstant", "PiecewiseLinear", "WENO" etc..
+mat.sharpProblem                    = "Electron13MePoisson"
+
+mat.numberOfDiffuseMaterials 	    = 1
+mat.diffuseMaterialSettingsFiles    = settings/MaterialData/IdealPlasma.txt
+mat.diffuseMaterialPhases           = fluid
+mat.diffusefluxMethod               = "HLLCUnsplitIMEX"
+mat.diffusefluxMethodReconstruction = "PiecewiseLinear"			# "PiecewiseConstant", "PiecewiseLinear", "WENO" etc..
+mat.diffuseProblem                  = Electron13MePoisson
+
+
+WENO.degreePolyn = 1
+WENO.weightExponent = 2
+WENO.weightEpsilon = 1E-6
+WENO.useCharacteristics = 0
+
+
+# REFINEMENT / REGRIDDING
+adv.level_Coeff     = 0.2 0.2 0.1
+
+amr.max_level       = 0    # maximum level number allowed
+amr.ref_ratio       = 2 2 2  # refinement ratio
+amr.regrid_int      = 1 2 4  # how often to regrid
+amr.blocking_factor = 8    # block factor in grid generation
+amr.max_grid_size   = 16   # maximum grid factor
+amr.n_error_buf     = 0 0 0   # number of buffer cells in error est
+amr.grid_eff        = 0.99 0.99 0.8 # what constitutes an efficient grid
+
+
+# VERBOSITY
+amr.v_advance      = 0       # verbosity in Adv
+amr.v              = 0       # verbosity in Amr
+#amr.grid_log      = grdlog  # name of grid logging file
+
+
+# CHECKPOINT FILES
+
+amr.checkpoint_files_output = 0
+amr.check_file         = check/electron13MePoisson/LandauDampingk3/LandauDampingk3GradReg/chk       # root name of checkpoint file
+amr.check_int               = 50    # number of timesteps between checkpoints
+#amr.check_per               = 0.0
+#amr.restart         = check/electron13MePoisson/LandauDamping/LandauDamping/chk05000       # root name of plot file
+
+
+
+# TRACER PARTICLES
+adv.do_tracers = 0
+
+
+THINC.beta		= 1.2
+THINC.useNormalVector   = 0
+THINC.fillNeighbours    = 0
+
+
+mat.diffuseGFMProbeLength	    	= 1.0
+mat.diffuseGFMVoidThreshold	    	= 0.9
+mat.diffuseGFMRiemannProblem        = 0
+mat.diffuseGFMDummyState            = 0
+mat.diffuseGFMDummyStatePressure    = 0.0
+mat.diffuseGFMDummyStateDensity     = 0.0
+mat.diffuseGFMVoidTimestepThreshold = 0.5
+
+friction.model = ModifiedCoulomb
+friction.mu_0  = 0.3
+friction.mu_inf= 0.1
+friction.gamma = 0.009
+
+
+diffuseRigid.dynamic                = 0
+diffuseRigid.spatiallyVarying       = 0
+diffuseRigid.velocity               = 0 0 0
+diffuseRigid.name                   = ""
+diffuseRigid.ELVIRA                 = 0
+
+
+
+# REACTION RATE LAW
+
+react.variable					= ""
+
+
+# LAGRANGIAN FIELD SETUP
+LagrangianField.initialFieldType   = "SimpleGaussian"
+
+LagrangianField.standardDeviation   = 0.001
+LagrangianField.mean                = 0.95
+LagrangianField.shortestWaveLength  = 2E-4  #number of waves sampled = domain size / shortest wavelength
+LagrangianField.fractalDimension    = 0.5
+LagrangianField.defectValue         = 0.5
+LagrangianField.defectProbability   = 0.01
+
+
+# TAGGING TOLERANCES
+
+tagging.pressureTolerance        = 1E-20
+tagging.densityTolerance         = 1E-20
+tagging.volumeFractionTolerance  = 1E-20
+tagging.defaultTolerance         = 1E-20
+
+
+# STATES
+
+state.initialStates     = 1
+
+state.validMaterialType = "SHARP"
+
+#state 1
+state.validMaterial     = 0
+
+EB.EBGEOM = "None"
